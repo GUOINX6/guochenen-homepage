@@ -1,0 +1,202 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>郭晨恩 | 机器人学习与智能系统</title>
+  <meta name="description" content="郭晨恩的个人主页：机器人学习、3D视觉、类脑计算、空地协同自动驾驶与真实系统实践。" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="field" aria-hidden="true"></canvas>
+  <header class="nav" aria-label="主导航">
+    <a class="brand" href="#top" aria-label="回到首页"><span>GCE</span></a>
+    <nav>
+      <a href="#research">科研</a>
+      <a href="#systems">工程</a>
+      <a href="#awards">荣誉</a>
+      <a href="#vision">规划</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang-toggle" type="button" id="langToggle" aria-label="Switch language" aria-pressed="false">
+        <span class="active">中</span><span>EN</span>
+      </button>
+      <a class="mail" href="mailto:23307130215@m.fudan.edu.cn">联系</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero section-shell">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">Fudan University · Intelligent Systems</p>
+        <h1>郭晨恩</h1>
+        <p class="lead">电子信息科学与技术本科生，关注具身智能中的高效感知、机器人决策、类脑计算与真实系统落地。</p>
+        <div class="chips" aria-label="研究关键词">
+          <span>Robotic Manipulation</span>
+          <span>3D Vision</span>
+          <span>VLA Policy</span>
+          <span>SNN & Memristor</span>
+          <span>Air-Ground Autonomy</span>
+        </div>
+        <div class="hero-actions">
+          <a class="primary" href="#research">查看研究项目</a>
+          <a class="secondary" href="mailto:23307130215@m.fudan.edu.cn">23307130215@m.fudan.edu.cn</a>
+        </div>
+      </div>
+      <div class="hero-stage reveal" style="--delay: 120ms">
+        <figure class="poster-card main-poster">
+          <img src="assets/slide01_img02.jpg" alt="复旦大学卓博计划展示封面视觉" />
+        </figure>
+        <figure class="poster-card floating one">
+          <img src="assets/slide18_img03.jpg" alt="Dual-Ada-VLA 时空自适应策略示意" />
+        </figure>
+        <figure class="poster-card floating two">
+          <img src="assets/slide20_img03.jpg" alt="空地协同自动驾驶框架示意" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="profile section-shell reveal">
+      <div class="section-kicker">PROFILE</div>
+      <div class="profile-grid">
+        <div>
+          <h2>从硬件闭环走向具身智能决策</h2>
+          <p>我的训练路径横跨信号处理、嵌入式控制、机器人平台与生成式策略学习。早期项目聚焦真实硬件系统闭环，随后逐步转向机器人操作、3D-aware 视觉表征、自适应视觉-动作生成与空地协同感知。</p>
+        </div>
+        <div class="metric-panel" aria-label="经历概览">
+          <div><strong>CVPR 2026</strong><span>Poster 论文参与</span></div>
+          <div><strong>CoRL 2026</strong><span>第一作者投稿工作</span></div>
+          <div><strong>FDUROP</strong><span>类脑算法与忆阻器部署</span></div>
+          <div><strong>国奖</strong><span>全国大学生光电设计竞赛</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="research" class="section-shell reveal">
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker">RESEARCH</div>
+          <h2>科研实践</h2>
+        </div>
+        <p>围绕“感知如何更稳、决策如何更快、系统如何真实落地”组织研究问题。</p>
+      </div>
+
+      <div class="research-feature">
+        <article class="feature-copy">
+          <span class="tag">First Author · Submitted to CoRL 2026</span>
+          <h3>Dual-Ada-VLA：时空双自适应视觉运动策略</h3>
+          <p>面向机器人操作中的效率与精度权衡，联合建模执行速度与认知分辨率：简单片段快速生成，复杂接触精细决策。</p>
+          <ul>
+            <li>基于 DCT 的时空解耦，多频带表征与可变频率生成。</li>
+            <li>构建 VQ-VAE 动作 tokenization，将连续轨迹压缩为离散序列。</li>
+            <li>设计 Transformer-based VLA 策略网络，支持跨模态条件生成与变长决策。</li>
+          </ul>
+        </article>
+        <div class="video-pair" aria-label="策略动态展示">
+          <figure>
+            <video src="assets/original_action.mp4" autoplay muted loop playsinline></video>
+            <figcaption>原始 roll-out</figcaption>
+          </figure>
+          <figure>
+            <video src="assets/adaptive_action.mp4" autoplay muted loop playsinline></video>
+            <figcaption>自适应速度与频域</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="card-grid research-cards">
+        <article class="project-card wide">
+          <img src="assets/slide15_img03.jpg" alt="DiffuView 多视角扩散预训练示意" />
+          <div>
+            <span class="tag">CVPR 2026 Accepted · Poster</span>
+            <h3>DiffuView：Multi-View Diffusion Pretraining</h3>
+            <p>参与分析多视角扩散预训练框架，通过源视角生成目标视角，引导模型学习跨视角一致的 3D-aware 表征，并迁移到机器人模仿学习策略。</p>
+          </div>
+        </article>
+        <article class="project-card">
+          <img src="assets/slide11_img03.png" alt="FDUROP 类脑算法与硬件实现整体方案" />
+          <div>
+            <span class="tag">FDUROP · Completed</span>
+            <h3>面向人机交互的类脑算法及硬件实现</h3>
+            <p>从肌电信号采集、SNN 时序建模、忆阻器低功耗推理到机器人实时控制，完成软硬件协同闭环验证。</p>
+          </div>
+        </article>
+        <article class="project-card">
+          <img src="assets/slide20_img03.jpg" alt="空地协同自动驾驶框架" />
+          <div>
+            <span class="tag">Project Lead</span>
+            <h3>空地协同空间检索增强自动驾驶</h3>
+            <p>以无人机实时鸟瞰观测作为动态空间记忆，增强车端 BEV 感知与闭环决策，缓解遮挡与地图先验失效问题。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="systems" class="section-shell reveal">
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker">ENGINEERING</div>
+          <h2>工程与竞赛</h2>
+        </div>
+        <p>真实系统里的约束塑造了我的研究习惯：先打通闭环，再讨论优雅。</p>
+      </div>
+      <div class="systems-grid">
+        <article class="system-card">
+          <img src="assets/slide07_img05.jpg" alt="激光对抗小车系统" />
+          <div>
+            <h3>全国大学生光电设计竞赛：激光对抗小车系统</h3>
+            <p>负责感知、识别、运动控制与激光对准的一体化实现，完成动态对抗环境下的系统集成与稳定性优化。</p>
+          </div>
+        </article>
+        <article class="system-card">
+          <img src="assets/slide08_img05.jpg" alt="电子设计竞赛模型控制系统" />
+          <div>
+            <h3>TI 杯全国大学生电子设计竞赛：信号识别与模型控制</h3>
+            <p>作为队长统筹方案设计、软硬件联调和数据处理，完成从激励输入、响应采集、参数估计到目标输出的完整闭环。</p>
+          </div>
+        </article>
+      </div>
+      <div class="skills-strip" aria-label="技能栈">
+        <span>Python</span><span>C/C++</span><span>Verilog</span><span>STM32 / MSPM0</span><span>Linux</span><span>Git</span><span>Unitree Go1</span><span>Franka</span><span>Altium / KiCad</span><span>SolidWorks</span>
+      </div>
+    </section>
+
+    <section id="awards" class="section-shell reveal">
+      <div class="section-heading compact">
+        <div>
+          <div class="section-kicker">HONORS</div>
+          <h2>荣誉奖项</h2>
+        </div>
+      </div>
+      <div class="timeline">
+        <div><time>2025</time><strong>全国大学生光电设计竞赛</strong><span>全国三等奖，东部赛区一等奖</span></div>
+        <div><time>2025</time><strong>全国大学生电子设计竞赛</strong><span>上海赛区二等奖</span></div>
+        <div><time>2024</time><strong>全国大学生数学建模竞赛</strong><span>上海赛区二等奖</span></div>
+        <div><time>2025</time><strong>复旦大学电子设计竞赛</strong><span>一等奖</span></div>
+        <div><time>2025</time><strong>复旦大学优秀共青团员</strong><span>未来信息创新学院社会工作单项奖</span></div>
+      </div>
+    </section>
+
+    <section id="vision" class="vision section-shell reveal">
+      <div class="vision-copy">
+        <div class="section-kicker">VISION</div>
+        <h2>面向具身智能的高效感知与决策</h2>
+        <p>我希望继续在智能感知、自适应决策与具身智能方向深入科研，把算法问题放回真实系统中验证，做出具有实际价值、可复现、可落地的智能系统。</p>
+        <div class="vision-words">
+          <span>兴趣驱动</span><span>工程扎实</span><span>持续学习</span><span>原创</span><span>有用</span><span>Solid Experiments</span>
+        </div>
+      </div>
+      <figure class="vision-visual">
+        <img src="assets/slide10_img03.jpg" alt="从工程系统到智能决策的研究探索" />
+      </figure>
+    </section>
+  </main>
+
+  <footer class="footer section-shell">
+    <p>郭晨恩 · Fudan University · Robotic Learning & Intelligent Systems</p>
+    <a href="mailto:23307130215@m.fudan.edu.cn">23307130215@m.fudan.edu.cn</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
